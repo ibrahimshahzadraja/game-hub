@@ -1,6 +1,7 @@
 import Link from "next/link";
 import CartCount from "./CartCount";
-export default function Navbar({ links }) {
+type NavLink = { href: string; label: string };
+export default function Navbar({ links }: { links: NavLink[] }) {
     return (
         <header className="border-b border-zinc-800 bg-zinc-950">
             <nav className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-4">

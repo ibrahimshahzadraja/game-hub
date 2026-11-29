@@ -1,5 +1,24 @@
-export const platforms = ["PC", "PlayStation", "Xbox", "Switch"];
-export const games = [
+export type Platform = "PC" | "PlayStation" | "Xbox" | "Switch";
+
+export interface Game {
+    id: string;
+    title: string;
+    genre: string;
+    platforms: Platform[];
+    price: number;
+    rating: number;
+    releaseYear: number;
+    image: string;
+    description: string;
+    about: string;
+    features: string[];
+    developer: string;
+    publisher: string;
+    screenshots: string[];
+}
+
+export const platforms: Platform[] = ["PC", "PlayStation", "Xbox", "Switch"];
+export const games: Game[] = [
     {
         id: "1",
         title: "Terraria",
@@ -372,6 +391,6 @@ export const games = [
         ],
     },
 ];
-export function getGameById(id) {
+export function getGameById(id: string): Game | undefined {
     return games.find((game) => game.id === id);
 }

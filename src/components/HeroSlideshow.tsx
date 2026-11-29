@@ -4,7 +4,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { CaretLeft, CaretRight } from "@phosphor-icons/react/ssr";
 import { formatPrice } from "./PriceTag";
-export default function HeroSlideshow({ games, interval = 4000 }) {
+import type { Game } from "@/data/games";
+export default function HeroSlideshow({ games, interval = 4000 }: { games: Game[]; interval?: number }) {
     const [current, setCurrent] = useState(0);
     const [paused, setPaused] = useState(false);
     useEffect(() => {
@@ -15,7 +16,7 @@ export default function HeroSlideshow({ games, interval = 4000 }) {
         }, interval);
         return () => clearInterval(timer);
     }, [paused, interval, games.length]);
-    function goTo(index) {
+    function goTo(index: number) {
         setCurrent((index + games.length) % games.length);
     }
     const game = games[current];

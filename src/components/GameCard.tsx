@@ -2,7 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import PlatformBadge from "./PlatformBadge";
 import PriceTag from "./PriceTag";
-export default function GameCard({ game }) {
+import type { Game } from "@/data/games";
+export default function GameCard({ game }: { game: Game }) {
     return (
         <Link
             href={`/games/${game.id}`}

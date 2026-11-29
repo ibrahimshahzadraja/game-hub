@@ -14,7 +14,7 @@ export default function AboutPage() {
             <div>
                 <PageHeader title="About GameHub" subtitle="A simple online game store made for the CS4032 Web Programming course." />
                 <p className="max-w-[65ch] leading-relaxed text-zinc-300">
-                    GameHub is a frontend only project built with Next.js, React, JavaScript and Tailwind CSS. All games are mock data stored in the
+                    GameHub is a frontend only project built with Next.js, React, TypeScript and Tailwind CSS. All games are mock data stored in the
                     project, and actions like placing an order only update React state and show a confirmation.
                 </p>
             </div>

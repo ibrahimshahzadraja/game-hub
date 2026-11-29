@@ -12,7 +12,7 @@
 
 GameHub is a simple online game store built with Next.js and Tailwind CSS.
 Users can browse a catalogue of 16 games, search and filter them by platform, sort by price or rating, add games to a cart and place an order through a validated checkout form.
-There is no backend. All data is mock data in `data/games.js` and placing an order only updates React state.
+There is no backend. All data is mock data in `src/data/games.ts` and placing an order only updates React state.
 
 ## How to run
 
@@ -33,9 +33,9 @@ Then open http://localhost:3000. To check the production build, run `npm run bui
 | `/cart`       | Cart with quantities, remove, clear and order summary                                                                          |
 | `/checkout`   | Checkout form with client side validation and order confirmation                                                               |
 | `/about`      | About the store                                                                                                                |
-| any other URL | Custom 404 page (`app/not-found.jsx`)                                                                                          |
+| any other URL | Custom 404 page (`src/app/not-found.tsx`)                                                                                          |
 
-`app/games/loading.jsx` shows a skeleton while the games route loads.
+`src/app/games/loading.tsx` shows a skeleton while the games route loads.
 
 ## Components (`components/`)
 
@@ -68,7 +68,7 @@ Then open http://localhost:3000. To check the production build, run `npm run bui
 - `HeroSlideshow`: keeps the current slide in `useState` and changes it with a timer in `useEffect`.
 - `CheckoutForm`: controlled inputs, `onChange` / `onSubmit` handlers and error state.
 
-Every page file (`app/**/page.jsx`) is a Server Component and exports `metadata`.
+Every page file (`src/app/**/page.tsx`) is a Server Component and exports `metadata`.
 
 ## Contribution
 

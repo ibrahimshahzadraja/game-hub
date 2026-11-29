@@ -1,11 +1,14 @@
 "use client";
 import { useState } from "react";
+import type { ChangeEvent, FormEvent } from "react";
 import { CheckCircle } from "@phosphor-icons/react/ssr";
 import Button from "./Button";
 import { useCart } from "./useCart";
+type CheckoutFormData = { name: string; email: string; phone: string; payment: string };
+type CheckoutErrors = Partial<Record<keyof CheckoutFormData, string>>;
 const emptyForm = { name: "", email: "", phone: "", payment: "" };
-function validate(form) {
-    const errors = {};
+function validate(form: CheckoutFormData): CheckoutErrors {
+    const errors: CheckoutErrors = {};
     if (form.name.trim().length < 3) {
         errors.name = "Name must be at least 3 characters.";
     }
@@ -23,12 +26,12 @@ function validate(form) {
 export default function CheckoutForm() {
     const { items, totalPrice, clearCart } = useCart();
     const [form, setForm] = useState(emptyForm);
-    const [errors, setErrors] = useState({});
+    const [errors, setErrors] = useState<CheckoutErrors>({});
     const [orderId, setOrderId] = useState("");
-    function handleChange(event) {
+    function handleChange(event: ChangeEvent<HTMLInputElement | HTMLSelectElement>) {
         setForm({ ...form, [event.target.name]: event.target.value });
     }
-    function handleSubmit(event) {
+    function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
         const newErrors = validate(form);
         setErrors(newErrors);
