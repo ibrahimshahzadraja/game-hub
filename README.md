@@ -2,7 +2,7 @@
 
 | Item         | Details                    |
 | ------------ | -------------------------- |
-| Group number | G33                        |
+| Group number | G21                        |
 | Topic        | 08 - Game Store            |
 | Member 1     | Muhammad Asad (24I-2122)   |
 | Member 2     | Ibrahim Shahzad (24I-2076) |
@@ -81,5 +81,5 @@ Every page file (`app/**/page.jsx`) is a Server Component and exports `metadata`
 ## Links
 
 - Repository: https://github.com/ibrahimshahzadraja/game-hub
-- Video demo:
+- Video demo: https://drive.google.com/file/d/1avgTnB_BMXjLemSb9qnzwbvVPzen9fap/view?usp=sharing
 - Vercel: https://game-hub-weld-mu-47.vercel.app/
