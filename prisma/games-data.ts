@@ -1,26 +1,10 @@
-export type Platform = "PC" | "PlayStation" | "Xbox" | "Switch";
+// Seed data that used to live in src/data/games.ts in Assignment 3.
+import { PLATFORMS } from "../src/lib/platforms";
 
-export interface Game {
-    id: string;
-    title: string;
-    genre: string;
-    platforms: Platform[];
-    price: number;
-    rating: number;
-    releaseYear: number;
-    image: string;
-    description: string;
-    about: string;
-    features: string[];
-    developer: string;
-    publisher: string;
-    screenshots: string[];
-}
+export const platforms = [...PLATFORMS];
 
-export const platforms: Platform[] = ["PC", "PlayStation", "Xbox", "Switch"];
-export const games: Game[] = [
+export const games = [
     {
-        id: "1",
         title: "Terraria",
         genre: "Sandbox",
         platforms: ["PC", "PlayStation", "Xbox", "Switch"],
@@ -44,7 +28,6 @@ export const games: Game[] = [
         ],
     },
     {
-        id: "2",
         title: "It Takes Two",
         genre: "Co-op",
         platforms: ["PC", "PlayStation", "Xbox", "Switch"],
@@ -68,7 +51,6 @@ export const games: Game[] = [
         ],
     },
     {
-        id: "3",
         title: "Grand Theft Auto V",
         genre: "Action",
         platforms: ["PC", "PlayStation", "Xbox"],
@@ -93,7 +75,6 @@ export const games: Game[] = [
         ],
     },
     {
-        id: "4",
         title: "Hades",
         genre: "Roguelike",
         platforms: ["PC", "PlayStation", "Xbox", "Switch"],
@@ -117,7 +98,6 @@ export const games: Game[] = [
         ],
     },
     {
-        id: "5",
         title: "Elden Ring",
         genre: "RPG",
         platforms: ["PC", "PlayStation", "Xbox"],
@@ -141,7 +121,6 @@ export const games: Game[] = [
         ],
     },
     {
-        id: "6",
         title: "Forza Horizon 5",
         genre: "Racing",
         platforms: ["PC", "Xbox", "PlayStation"],
@@ -160,7 +139,6 @@ export const games: Game[] = [
         ],
     },
     {
-        id: "7",
         title: "Celeste",
         genre: "Platformer",
         platforms: ["PC", "PlayStation", "Xbox", "Switch"],
@@ -185,7 +163,6 @@ export const games: Game[] = [
         ],
     },
     {
-        id: "8",
         title: "Counter-Strike 2",
         genre: "Shooter",
         platforms: ["PC"],
@@ -204,7 +181,6 @@ export const games: Game[] = [
         ],
     },
     {
-        id: "9",
         title: "God of War Ragnarok",
         genre: "Action",
         platforms: ["PlayStation", "PC"],
@@ -228,7 +204,6 @@ export const games: Game[] = [
         ],
     },
     {
-        id: "10",
         title: "Halo Infinite",
         genre: "Shooter",
         platforms: ["Xbox", "PC"],
@@ -252,7 +227,6 @@ export const games: Game[] = [
         ],
     },
     {
-        id: "11",
         title: "Stardew Valley",
         genre: "Simulation",
         platforms: ["PC", "PlayStation", "Xbox", "Switch"],
@@ -276,7 +250,6 @@ export const games: Game[] = [
         ],
     },
     {
-        id: "12",
         title: "Cyberpunk 2077",
         genre: "RPG",
         platforms: ["PC", "PlayStation", "Xbox"],
@@ -300,7 +273,6 @@ export const games: Game[] = [
         ],
     },
     {
-        id: "13",
         title: "Cuphead",
         genre: "Platformer",
         platforms: ["PC", "PlayStation", "Xbox", "Switch"],
@@ -319,7 +291,6 @@ export const games: Game[] = [
         ],
     },
     {
-        id: "14",
         title: "DOOM Eternal",
         genre: "Shooter",
         platforms: ["PC", "PlayStation", "Xbox", "Switch"],
@@ -343,7 +314,6 @@ export const games: Game[] = [
         ],
     },
     {
-        id: "15",
         title: "Hollow Knight",
         genre: "Platformer",
         platforms: ["PC", "PlayStation", "Xbox", "Switch"],
@@ -367,7 +337,6 @@ export const games: Game[] = [
         ],
     },
     {
-        id: "16",
         title: "Spider-Man 2",
         genre: "Action",
         platforms: ["PlayStation", "PC"],
@@ -391,6 +360,3 @@ export const games: Game[] = [
         ],
     },
 ];
-export function getGameById(id: string): Game | undefined {
-    return games.find((game) => game.id === id);
-}

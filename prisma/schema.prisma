@@ -1,0 +1,106 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  SELLER
+  ADMIN
+}
+
+enum OrderStatus {
+  PENDING
+  COMPLETED
+  CANCELLED
+}
+
+// One user has many orders (one-to-many). A seller also has many games.
+model User {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  name      String
+  email     String   @unique
+  password  String // bcrypt hash, never returned by the API
+  role      Role     @default(USER)
+  orders    Order[]
+  games     Game[]
+  ratings   Rating[]
+  createdAt DateTime @default(now())
+}
+
+// A game is sold on many platforms and a platform has many games (many-to-many)
+model Game {
+  id          String      @id @default(auto()) @map("_id") @db.ObjectId
+  title       String
+  genre       String
+  price       Float
+  rating      Float       @default(0) // average of all user ratings, updated when someone rates
+  ratingCount Int         @default(0)
+  releaseYear Int
+  image       String
+  description String
+  about       String
+  features    String[]
+  developer   String
+  publisher   String
+  screenshots String[]
+  platformIds String[]    @db.ObjectId
+  platforms   Platform[]  @relation(fields: [platformIds], references: [id])
+  sellerId    String?     @db.ObjectId // empty for games added by the admin
+  seller      User?       @relation(fields: [sellerId], references: [id], onDelete: SetNull)
+  orderItems  OrderItem[]
+  ratings     Rating[]
+  createdAt   DateTime    @default(now())
+}
+
+model Platform {
+  id      String   @id @default(auto()) @map("_id") @db.ObjectId
+  name    String   @unique
+  gameIds String[] @db.ObjectId
+  games   Game[]   @relation(fields: [gameIds], references: [id])
+}
+
+model Order {
+  id        String      @id @default(auto()) @map("_id") @db.ObjectId
+  userId    String      @db.ObjectId
+  user      User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  name      String
+  email     String
+  phone     String
+  payment   String
+  total     Float
+  status    OrderStatus @default(PENDING)
+  items     OrderItem[]
+  createdAt DateTime    @default(now())
+}
+
+// Title and price are copied when the order is placed, so old orders
+// still show correctly if the game is later edited or deleted.
+model OrderItem {
+  id       String  @id @default(auto()) @map("_id") @db.ObjectId
+  orderId  String  @db.ObjectId
+  order    Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  gameId   String? @db.ObjectId
+  game     Game?   @relation(fields: [gameId], references: [id], onDelete: SetNull)
+  title    String
+  platform String
+  price    Float
+  quantity Int
+}
+
+// A user gives a game 1 to 5 stars. One rating per user per game, rating again changes it.
+model Rating {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  userId    String   @db.ObjectId
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  gameId    String   @db.ObjectId
+  game      Game     @relation(fields: [gameId], references: [id], onDelete: Cascade)
+  stars     Int
+  createdAt DateTime @default(now())
+
+  @@unique([userId, gameId])
+}
