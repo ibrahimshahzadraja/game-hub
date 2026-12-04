@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { CaretLeft, CaretRight } from "@phosphor-icons/react/ssr";
 import { formatPrice } from "./PriceTag";
-import type { Game } from "@/data/games";
+import type { Game } from "@/lib/games";
 export default function HeroSlideshow({ games, interval = 4000 }: { games: Game[]; interval?: number }) {
     const [current, setCurrent] = useState(0);
     const [paused, setPaused] = useState(false);
@@ -42,7 +42,8 @@ export default function HeroSlideshow({ games, interval = 4000 }: { games: Game[
                 <Link href={`/games/${game.id}`} className="group block">
                     <p className="text-xl font-bold text-zinc-50 group-hover:text-lime-300">{game.title}</p>
                     <p className="mt-1 text-sm text-zinc-300">
-                        ⭐ {game.rating} · {game.genre} · <span className="font-semibold text-lime-400">{formatPrice(game.price)}</span>
+                        ⭐ {game.ratingCount > 0 ? game.rating.toFixed(1) : "New"} · {game.genre} ·{" "}
+                        <span className="font-semibold text-lime-400">{formatPrice(game.price)}</span>
                     </p>
                 </Link>
                 <div className="mt-3 flex gap-2">

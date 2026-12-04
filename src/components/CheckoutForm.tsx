@@ -4,6 +4,7 @@ import type { ChangeEvent, FormEvent } from "react";
 import { CheckCircle } from "@phosphor-icons/react/ssr";
 import Button from "./Button";
 import { useCart } from "./useCart";
+import { placeOrder } from "@/app/actions/orders";
 type CheckoutFormData = { name: string; email: string; phone: string; payment: string };
 type CheckoutErrors = Partial<Record<keyof CheckoutFormData, string>>;
 const emptyForm = { name: "", email: "", phone: "", payment: "" };
@@ -23,22 +24,35 @@ function validate(form: CheckoutFormData): CheckoutErrors {
     }
     return errors;
 }
-export default function CheckoutForm() {
+export default function CheckoutForm({ defaultName, defaultEmail }: { defaultName: string; defaultEmail: string }) {
     const { items, totalPrice, clearCart } = useCart();
-    const [form, setForm] = useState(emptyForm);
+    const [form, setForm] = useState({ ...emptyForm, name: defaultName, email: defaultEmail });
     const [errors, setErrors] = useState<CheckoutErrors>({});
     const [orderId, setOrderId] = useState("");
+    const [serverError, setServerError] = useState("");
+    const [pending, setPending] = useState(false);
     function handleChange(event: ChangeEvent<HTMLInputElement | HTMLSelectElement>) {
         setForm({ ...form, [event.target.name]: event.target.value });
     }
-    function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    async function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
         const newErrors = validate(form);
         setErrors(newErrors);
+        setServerError("");
         if (Object.keys(newErrors).length > 0) return;
-        setOrderId(`GH-${Math.floor(100000 + Math.random() * 900000)}`);
+        // Server Action validates again on the server and saves the order in the database
+        setPending(true);
+        const result = await placeOrder({
+            ...form,
+            items: items.map((item) => ({ gameId: item.game.id, platform: item.platform, quantity: item.quantity })),
+        });
+        setPending(false);
+        if (result.error) {
+            setServerError(result.error);
+            return;
+        }
+        setOrderId(result.orderId);
         clearCart();
-        setForm(emptyForm);
     }
     if (orderId) {
         return (
@@ -49,7 +63,12 @@ export default function CheckoutForm() {
                     Thank you for your order. Your order number is <span className="font-semibold text-zinc-50">{orderId}</span>.
                 </p>
                 <p className="mb-6 text-zinc-400">Your game keys would be sent to your email.</p>
-                <Button href="/games">Continue Shopping</Button>
+                <div className="flex flex-wrap justify-center gap-2">
+                    <Button href={`/dashboard/orders/${orderId}`}>View Order</Button>
+                    <Button href="/games" variant="secondary">
+                        Continue Shopping
+                    </Button>
+                </div>
             </div>
         );
     }
@@ -115,7 +134,10 @@ export default function CheckoutForm() {
                 {errors.payment && <p className="mt-1 text-sm text-red-400">{errors.payment}</p>}
             </div>
 
-            <Button type="submit">Place Order</Button>
+            {serverError && <p className="text-sm text-red-400">{serverError}</p>}
+            <Button type="submit" disabled={pending}>
+                {pending ? "Placing order..." : "Place Order"}
+            </Button>
         </form>
     );
 }

@@ -1,5 +1,5 @@
 import { GameController, WindowsLogo } from "@phosphor-icons/react/ssr";
-import type { Platform } from "@/data/games";
+import type { Platform } from "@/lib/games";
 export function PlatformIcon({ platform, size = 14 }: { platform: Platform; size?: number }) {
     return platform === "PC" ? <WindowsLogo size={size} /> : <GameController size={size} />;
 }

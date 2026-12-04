@@ -1,12 +1,10 @@
 "use client";
 import { useState } from "react";
-import { platforms } from "@/data/games";
-import type { Game } from "@/data/games";
+import type { Game } from "@/lib/games";
 import GameCard from "./GameCard";
 import { MagnifyingGlass } from "@phosphor-icons/react/ssr";
-import type { Platform } from "@/data/games";
 
-export default function GameBrowser({ games }: { games: Game[] }) {
+export default function GameBrowser({ games, platforms }: { games: Game[]; platforms: string[] }) {
     const [search, setSearch] = useState("");
     const [platform, setPlatform] = useState("All");
     const [sort, setSort] = useState("default");
@@ -18,7 +16,7 @@ export default function GameBrowser({ games }: { games: Game[] }) {
     };
     const filteredGames = games
         .filter((game) => game.title.toLowerCase().includes(search.toLowerCase()))
-        .filter((game) => platform === "All" || game.platforms.includes(platform as Platform))
+        .filter((game) => platform === "All" || game.platforms.includes(platform))
         .sort(sortGames[sort] || (() => 0));
 
     return (

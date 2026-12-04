@@ -1,19 +1,19 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Buildings, CalendarBlank, CheckCircle, Megaphone, Tag } from "@phosphor-icons/react/ssr";
-import { games, getGameById } from "@/data/games";
+import { auth } from "@/auth";
+import { getGameById } from "@/lib/games";
+import { prisma } from "@/lib/prisma";
 import AddToCartButton from "@/components/AddToCartButton";
 import Button from "@/components/Button";
 import PlatformBadge from "@/components/PlatformBadge";
 import PriceTag from "@/components/PriceTag";
-export async function generateStaticParams() {
-    return games.map((game) => ({ id: game.id }));
-}
+import RatingStars from "@/components/RatingStars";
 type GamePageProps = { params: Promise<{ id: string }> };
 
 export async function generateMetadata({ params }: GamePageProps) {
     const { id } = await params;
-    const game = getGameById(id);
+    const game = await getGameById(id);
     if (!game) {
         return { title: "Game not found | GameHub" };
     }
@@ -24,10 +24,15 @@ export async function generateMetadata({ params }: GamePageProps) {
 }
 export default async function GameDetailPage({ params }: GamePageProps) {
     const { id } = await params;
-    const game = getGameById(id);
+    const game = await getGameById(id);
     if (!game) {
         notFound();
     }
+    const session = await auth();
+    const myRating = session?.user
+        ? ((await prisma.rating.findUnique({ where: { userId_gameId: { userId: session.user.id, gameId: game.id } }, select: { stars: true } }))
+              ?.stars ?? 0)
+        : 0;
     const info = [
         { label: "Developer", value: game.developer, icon: <Buildings size={18} /> },
         { label: "Publisher", value: game.publisher, icon: <Megaphone size={18} /> },
@@ -56,10 +61,18 @@ export default async function GameDetailPage({ params }: GamePageProps) {
 
                 <div className="space-y-5">
                     <h1 className="text-3xl font-bold tracking-tight text-zinc-50 sm:text-4xl">{game.title}</h1>
-                    <span className="inline-flex items-center gap-2 text-xl">
-                        <span aria-hidden="true">{"⭐".repeat(Math.round(game.rating))}</span>
-                        <span className="font-semibold text-zinc-200">{game.rating.toFixed(1)} / 5</span>
-                    </span>
+                    {game.ratingCount > 0 ? (
+                        <span className="inline-flex items-center gap-2 text-xl">
+                            <span aria-hidden="true">{"⭐".repeat(Math.round(game.rating))}</span>
+                            <span className="font-semibold text-zinc-200">{game.rating.toFixed(1)} / 5</span>
+                            <span className="text-sm text-zinc-400">
+                                ({game.ratingCount} {game.ratingCount === 1 ? "rating" : "ratings"})
+                            </span>
+                        </span>
+                    ) : (
+                        <p className="text-zinc-400">No ratings yet.</p>
+                    )}
+                    <RatingStars gameId={game.id} myRating={myRating} loggedIn={Boolean(session?.user)} />
                     <p className="max-w-[65ch] leading-relaxed text-zinc-300">{game.description}</p>
                     <div className="flex flex-wrap gap-2">
                         {game.platforms.map((platform) => (

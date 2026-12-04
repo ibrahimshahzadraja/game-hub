@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import type { Game, Platform } from "@/data/games";
+import type { Game, Platform } from "@/lib/games";
 
 const KEY = "gamehub-cart";
 

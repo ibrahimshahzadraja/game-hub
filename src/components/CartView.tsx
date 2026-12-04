@@ -5,6 +5,7 @@ import Button from "./Button";
 import { useCart } from "./useCart";
 import { PlatformIcon } from "./PlatformBadge";
 import { formatPrice } from "./PriceTag";
+
 export default function CartView() {
     const { items, totalItems, totalPrice, changeQuantity, removeFromCart, clearCart } = useCart();
     if (items.length === 0) {

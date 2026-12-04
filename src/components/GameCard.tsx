@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import PlatformBadge from "./PlatformBadge";
 import PriceTag from "./PriceTag";
-import type { Game } from "@/data/games";
+import type { Game } from "@/lib/games";
 export default function GameCard({ game }: { game: Game }) {
     return (
         <Link
@@ -20,7 +20,7 @@ export default function GameCard({ game }: { game: Game }) {
             <div className="flex flex-1 flex-col gap-2 p-4">
                 <h3 className="font-semibold text-zinc-50 group-hover:text-lime-300">{game.title}</h3>
                 <p className="text-sm text-zinc-400">
-                    {game.genre} · ⭐ {game.rating}
+                    {game.genre} · ⭐ {game.ratingCount > 0 ? game.rating.toFixed(1) : "New"}
                 </p>
                 <div className="flex flex-wrap gap-1">
                     {game.platforms.map((platform) => (

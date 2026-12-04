@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowRight } from "@phosphor-icons/react/ssr";
-import { games, platforms } from "@/data/games";
+import { getGames, getPlatforms } from "@/lib/games";
 import Button from "@/components/Button";
 import GameCard from "@/components/GameCard";
 import HeroSlideshow from "@/components/HeroSlideshow";
@@ -9,9 +9,12 @@ export const metadata = {
     title: "Home | GameHub",
     description: "GameHub home page with featured and top rated games.",
 };
-export default function HomePage() {
+const heroTitles = ["Elden Ring", "Cyberpunk 2077", "God of War Ragnarok", "Hades", "Spider-Man 2", "Forza Horizon 5"];
+export default async function HomePage() {
+    const [games, platforms] = await Promise.all([getGames(), getPlatforms()]);
     const featuredGames = [...games].sort((a, b) => b.rating - a.rating).slice(0, 4);
-    const heroGames = ["5", "12", "9", "4", "16", "6"].map((id) => games.find((game) => game.id === id)).filter((game) => game !== undefined);
+    const picked = games.filter((game) => heroTitles.includes(game.title));
+    const heroGames = picked.length > 0 ? picked : games.slice(0, 6);
     return (
         <div className="space-y-16">
             <section className="grid items-center gap-10 md:grid-cols-[1.1fr_1fr]">
@@ -30,7 +33,7 @@ export default function HomePage() {
                     </div>
                 </div>
 
-                <HeroSlideshow games={heroGames} />
+                {heroGames.length > 0 && <HeroSlideshow games={heroGames} />}
             </section>
 
             <section>

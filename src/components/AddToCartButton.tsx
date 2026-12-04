@@ -6,7 +6,7 @@ import Button from "./Button";
 import Modal from "./Modal";
 import { PlatformIcon } from "./PlatformBadge";
 import { useCart } from "./useCart";
-import type { Game, Platform } from "@/data/games";
+import type { Game, Platform } from "@/lib/games";
 export default function AddToCartButton({ game }: { game: Game }) {
     const { addToCart, removeFromCart } = useCart();
     const [step, setStep] = useState("closed");
