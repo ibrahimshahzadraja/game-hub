@@ -19,12 +19,12 @@ enum OrderStatus {
   CANCELLED
 }
 
-// One user has many orders (one-to-many). A seller also has many games.
+// One user has many orders. A seller also has many games.
 model User {
   id        String   @id @default(auto()) @map("_id") @db.ObjectId
   name      String
   email     String   @unique
-  password  String // bcrypt hash, never returned by the API
+  password  String
   role      Role     @default(USER)
   orders    Order[]
   games     Game[]
@@ -32,13 +32,13 @@ model User {
   createdAt DateTime @default(now())
 }
 
-// A game is sold on many platforms and a platform has many games (many-to-many)
+// A game is sold on many platforms and a platform has many games
 model Game {
   id          String      @id @default(auto()) @map("_id") @db.ObjectId
   title       String
   genre       String
   price       Float
-  rating      Float       @default(0) // average of all user ratings, updated when someone rates
+  rating      Float       @default(0)
   ratingCount Int         @default(0)
   releaseYear Int
   image       String
@@ -78,8 +78,6 @@ model Order {
   createdAt DateTime    @default(now())
 }
 
-// Title and price are copied when the order is placed, so old orders
-// still show correctly if the game is later edited or deleted.
 model OrderItem {
   id       String  @id @default(auto()) @map("_id") @db.ObjectId
   orderId  String  @db.ObjectId
@@ -92,7 +90,6 @@ model OrderItem {
   quantity Int
 }
 
-// A user gives a game 1 to 5 stars. One rating per user per game, rating again changes it.
 model Rating {
   id        String   @id @default(auto()) @map("_id") @db.ObjectId
   userId    String   @db.ObjectId

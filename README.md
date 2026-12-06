@@ -146,7 +146,7 @@ No response contains a password hash: every query uses Prisma `select` to pick t
 ## Links
 
 - Repository: https://github.com/ibrahimshahzadraja/game-hub
-- Video demo: (add link)
+- Video demo: https://drive.google.com/file/d/1jDIhv9EPQ-frlmMDCOpO-AzmrM64Ld_h/view?usp=sharing
 - Vercel deployment: https://game-hub-weld-mu-47.vercel.app/
 
 ## AI tools used

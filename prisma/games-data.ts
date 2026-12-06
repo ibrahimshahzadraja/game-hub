@@ -1,4 +1,3 @@
-// Seed data that used to live in src/data/games.ts in Assignment 3.
 import { PLATFORMS } from "../src/lib/platforms";
 
 export const platforms = [...PLATFORMS];
